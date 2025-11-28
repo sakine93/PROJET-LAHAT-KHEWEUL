@@ -1,0 +1,90 @@
+<ion-content scroll-y="true" class="content-container">
+  <!-- Section Infos sur l'achat -->
+  <ion-card class="info-card">
+    <ion-card-header>
+      <ion-card-title>Infos sur l'achat</ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="info-content">
+      <div class="info-left">
+        <p><strong>Client :</strong> {{ supplier_name }}</p>
+        <p><strong>Téléphone :</strong> {{ phone }}</p>
+      </div>
+      <div class="info-right">
+        <p><strong>Total Poids :</strong> {{ totalPoids }} g</p>
+        <p><strong>Total Montant :</strong> {{ totalMontant }} FCFA</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+  <ion-list style="display: none;">
+    <ion-item *ngFor="let key of getKeys(poids)">
+      <ion-label>
+        <strong>{{ key }}</strong> : {{ poids[key] }}g  
+        <br>
+        <strong>{{ getMontantKey(key) }}</strong> : {{ amount[getMontantKey(key)] || 0 }} FCFA
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Section Options -->
+  <ion-card class="options-card">
+    <ion-card-header>
+      <ion-card-title>Options de l'achat</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- Date de récupération -->
+           <!-- Date de récupération -->
+           <ion-item style="border: 1px solid red;">
+            <ion-label>Date de récupération :</ion-label>
+            <ion-datetime displayFormat="DD/MM/YYYY" [(ngModel)]="retrievalDate" (ionChange)="calculateDaysRemaining()"></ion-datetime>
+          </ion-item>
+    
+      <p *ngIf="formattedRemainingTime" class="date-info">{{ formattedRemainingTime }}</p>
+
+      <!-- Montant prévu -->
+      <label for="montantPrevu">Montant prévu pour l'achat :</label>
+      <ion-input type="tel" [(ngModel)]="montantPrevu" placeholder="Saisir le montant"></ion-input>
+
+      <!-- Photo d'identité -->
+      
+
+      <div class="photo-container" (click)="selectImage()">
+        <img *ngIf="imagePreview" [src]="imagePreview" style="width: 200px; height: auto;"/>
+        <p *ngIf="!imagePreview">Prendre la photo de l'achat</p>
+        <ion-icon *ngIf="!imagePreview" name="camera" class="camera-icon"></ion-icon>
+      </div>
+
+      <div class="photo-container" (click)="selectImage2()">
+        <img *ngIf="imagePreview2" [src]="imagePreview2" style="width: 200px; height: auto;"/>
+        <p *ngIf="!imagePreview2">Prendre la photo de la piece d'identité</p>
+        <ion-icon *ngIf="!imagePreview2" name="camera" class="camera-icon"></ion-icon>
+      </div>
+
+      
+
+
+
+     
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<!-- Footer ajusté -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="end" class="footer-buttons">
+      <ion-button expand="full" class="confirm-button" [disabled]="!retrievalDate || !montantPrevu || isLoading" (click)="updateProses()">
+        <ion-spinner *ngIf="isLoading" slot="start" name="dots"></ion-spinner>
+        <span *ngIf="!isLoading">Confirmer l'achat</span>
+        <span *ngIf="isLoading">En cours de traitement...</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

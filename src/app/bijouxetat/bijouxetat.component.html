@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Facture de Bijoux</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Contenu de la facture -->
+  <ion-card>
+    <ion-card-header *ngIf="venteInfo.sales_statut == 0" color="danger">
+      <ion-card-title>Bijoux Deja Facturé</ion-card-title>
+    </ion-card-header>
+    <ion-card-header *ngIf="venteInfo.sales_statut == 1" color="success">
+      <ion-card-title>Bijoux En cours de facturation</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Afficher les détails de la vente -->
+      <ion-item>
+        <ion-label>Bijoux </ion-label>
+        <ion-note>{{ venteInfo.name }} / {{ venteInfo.type_or }}</ion-note>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Catégorie</ion-label>
+        <ion-note>{{ venteInfo.category }}</ion-note>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Référence</ion-label>
+        <ion-note>{{ venteInfo.item_id }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Date de Barodage</ion-label>
+        <ion-note>{{ venteInfo.heure }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Date de vente</ion-label>
+        <ion-note>{{ venteInfo.sale_time }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Code du vendeur</ion-label>
+        <ion-note>{{ venteInfo.employee_id }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Info client</ion-label>
+        <ion-note style="color: #fcb800;">{{ venteInfo.first_name }} - {{ venteInfo.last_name }} <br>
+        TEL: {{ venteInfo.phone_number }}
+        </ion-note>
+      
+      </ion-item>
+
+      <!-- Ajoutez d'autres détails de la vente ici -->
+
+      <ion-item-divider></ion-item-divider>
+
+      <!-- Afficher le total -->
+      <ion-item>
+        <ion-label>Total</ion-label>
+        <ion-note>{{ venteInfo.item_unit_price }}</ion-note>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

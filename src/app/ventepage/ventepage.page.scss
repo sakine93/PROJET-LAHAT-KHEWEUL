@@ -1,0 +1,37 @@
+.no-transfers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh; /* Pour occuper toute la hauteur de l'écran */
+    background-color: #f2f2f2; /* Couleur de fond */
+  }
+  
+  .no-transfers-icon {
+    font-size: 48px; /* Taille de l'icône */
+    margin-bottom: 16px; /* Marge en bas de l'icône */
+  }
+  .button-grid {
+    display: flex;
+    gap: 16px; /* Espacement entre les boutons, ajustez selon vos préférences */
+    justify-content: center; /* Centre les boutons horizontalement */
+  }
+  
+  /* Ajustez ces styles selon vos préférences */
+  ion-button {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .center-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh; /* Utiliser 100% de la hauteur de la vue pour centrer verticalement */
+  }
+  
+  ion-icon {
+    color: #ff9800; /* Couleur de l'icône, vous pouvez changer cela en fonction de votre design */
+  }
+  

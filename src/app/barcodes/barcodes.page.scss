@@ -1,0 +1,115 @@
+/* Ajoutez ces styles pour améliorer le design */
+
+ion-header {
+  ion-toolbar {
+    --background: #fcb800;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+  }
+}
+
+ion-content {
+  --background: #fff; /* Fond blanc pour le contenu */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+ion-card {
+  position: relative;
+  width: 90%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  background: #fcb800;
+  overflow: hidden;
+
+  .card-content {
+    padding: 16px;
+  }
+
+  ion-avatar {
+    border-radius: 50%;
+  }
+
+  ion-item {
+    ion-label {
+      color: #333;
+    }
+  }
+}
+
+ion-item-divider {
+  --background: #fcb800;
+  color: #333;
+}
+
+ion-item-options {
+  ion-item-option {
+    color: #fff;
+    font-weight: bold;
+  }
+}
+
+ion-footer {
+  background-color: #fcb800;
+  box-shadow: 0px -5px 15px rgba(0, 0, 0, 0.2);
+}
+
+ion-button {
+  color: #fff;
+  background-color: #fcb800;
+}
+
+/* Styles pour les onglets */
+ion-tabs {
+  ion-tab-bar {
+    --border: none;
+    --background: #fcb800;
+    box-shadow: 0px -5px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  ion-tab-button {
+    --background: #fff;
+    color: #fcb800;
+
+    &.comments {
+      border-top-right-radius: 10px;
+    }
+
+    &.notifs {
+      border-top-left-radius: 10px;
+    }
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: #fcb800;
+  }
+}
+
+/* Styles pour le bouton flottant */
+ion-fab-button {
+  --background: #fcb800;
+  color: #fff;
+}
+
+/* Style pour les segments */
+ion-segment-button {
+  --background: #fcb800;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Styles pour la barre de progression */
+ion-progress-bar {
+  --buffer-background-color: rgba(252, 184, 0, 0.3);
+  --background: #fcb800;
+}
+
+/* styles.scss */
+/* modal-item.component.scss */
+ion-modal.modal-demi-page {
+  --height: 50%; /* Ajustez cette valeur en fonction de vos besoins */
+  --max-height: 50%; /* Ajustez cette valeur en fonction de vos besoins */
+}
+

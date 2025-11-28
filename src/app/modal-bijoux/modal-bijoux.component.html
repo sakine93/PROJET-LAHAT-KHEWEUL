@@ -1,0 +1,38 @@
+<!-- Dans ModalBijouxComponent -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Details du bijoux</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list *ngIf="bijouxDetails && bijouxDetails.length > 0">
+    <ion-item-sliding *ngFor="let bijoux of bijouxDetails" lines="none">
+      <ion-item>
+        <ion-label>
+          <h2 style="font-weight: bold; color: #000;">CAT : {{ bijoux.name || 'N/A' }}</h2>
+          <h2 style="font-weight: bold; color: #000;">REf :<ion-icon name="barcode"></ion-icon> : {{ bijoux.item_id || 'N/A' }}</h2>
+          <p style="font-weight: bold; color: #000;">Poids : {{ formatWithSpace(bijoux.poids) }} ( g )</p>
+          <p style="font-weight: bold; color: #000;">Qte : {{ formatWithSpace(bijoux.quantity )  }} </p>
+          <p style="font-weight: bold; color: #000;">Titre : {{ bijoux.type_or }} </p>
+          <p style="font-weight: bold; color: red;">Type Bijoux : {{ bijoux.systeme_vente }} </p>
+        </ion-label>
+       
+       
+          <!-- Image avatar par défaut -->
+       
+            <img  src="https://sengoldmanage.com/public/uploads/item_pics/{{ bijoux.pic_filename }}" style="width: 100px; height: auto; margin-left: 20px;" alt="NO PHOTO">
+        
+   
+      </ion-item>
+    </ion-item-sliding>
+  </ion-list>
+  <ion-item *ngIf="!bijouxDetails || bijouxDetails.length === 0">
+    Aucun bijoux à afficher.
+  </ion-item>
+</ion-content>

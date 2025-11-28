@@ -1,0 +1,60 @@
+<!-- src/app/components/photo-inspect/photo-inspect.component.html -->
+<ion-header translucent>
+  <ion-toolbar>
+    <ion-title>Photos article</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()"><ion-icon name="close-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="card">
+    <div class="row">
+      <ion-item lines="full">
+        <ion-label position="stacked">Référence (code-barres / item_id / item_number)</ion-label>
+        <ion-input [(ngModel)]="ref" placeholder="ex: 77171" type="text" enterkeyhint="search"></ion-input>
+      </ion-item>
+      <div class="actions">
+        <ion-button color="primary" expand="block" (click)="onSearch()" [disabled]="loading">
+          <ion-icon slot="start" name="search-outline"></ion-icon>
+          Vérifier
+        </ion-button>
+      </div>
+    </div>
+
+    <ion-progress-bar *ngIf="loading" type="indeterminate"></ion-progress-bar>
+  </div>
+
+  <ng-container *ngIf="item">
+    <div class="card">
+      <div class="meta">
+        <div class="title">{{ item.name }}</div>
+        <div class="sub">
+          Catégorie : <b>{{ item.category || '—' }}</b> •
+          Réf : <b>{{ item.item_number || item.item_id }}</b>
+        </div>
+        <div class="sub">
+          Stock : <b [class.warn]="(item.poids||0) <= 0">{{ (item.poids||0) | number:'1.2-2' }} g</b>
+          <span *ngIf="item.location_name"> — {{ item.location_name }}</span>
+        </div>
+      </div>
+
+      <div class="photo-zone">
+        <img *ngIf="photoUrl" [src]="photoUrl" alt="photo article"/>
+        <div *ngIf="!photoUrl" class="empty">
+          Aucune photo
+        </div>
+      </div>
+
+      <div class="buttons">
+        <ion-button color="secondary" (click)="takePhoto()" [disabled]="uploading">
+          <ion-icon slot="start" name="camera-outline"></ion-icon>
+          Prendre une photo
+        </ion-button>
+      </div>
+    </div>
+  </ng-container>
+
+</ion-content>

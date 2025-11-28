@@ -1,0 +1,671 @@
+<ion-header color="danger" style="background-color:#fff;border: 1px solid #000;">
+
+  <ion-toolbar color="primary">
+<p><br></p>
+    <ion-buttons slot="start" (click)="menuApp()" style="margin-top: 10px;margin-left: 10px;">
+     <ion-icon name="menu" size="large"></ion-icon>
+    </ion-buttons>
+    <ion-buttons  slot="end">
+      <ion-button fill="clear">
+        <ion-icon slot="icon-only" name="person-circle"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  
+    <ion-title style="font-weight: bold;text-align: center;color: #fcb800;">(VIP - GOLD) <br></ion-title>
+    <ion-buttons *ngIf="username=='bilal'" slot="end"  (click)="faireinv()" style="margin-top: 10px;">
+      <ion-button fill="clear" >
+        <ion-icon slot="icon-only" name="barcode"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons *ngIf="username!='bilal'" slot="end"   style="margin-top: 10px;">
+      <ion-button fill="clear" style="border:2px solid #fcb800;border-radius: 5px;background-color: red;color: #fff;display: none;">
+       {{codeacces}}
+      </ion-button>
+      <ion-button 
+      fill="clear" 
+      style="border: 2px solid #fcb800; border-radius: 5px; background-color: red; color: #fff;" 
+      (click)="openDateRangePicker()">
+      <ion-icon name="calendar"></ion-icon>
+    </ion-button>
+      
+    </ion-buttons>
+   
+    <style>
+      @keyframes scroll {
+          0% {
+              transform: translateX(100%);
+          }
+          100% {
+              transform: translateX(-100%);
+          }
+      }
+  
+      .scrolling-text {
+          display: inline-block;
+          white-space: nowrap;
+          overflow: hidden;
+          animation: scroll 10s linear infinite;
+      }
+  </style>
+  
+  
+  <b style="color: #fcb800;">
+    <br>
+      <span class="scrolling-text">Bienvenue {{full_name}} {{description}}</span>
+  </b>
+  
+  </ion-toolbar>
+
+
+  <ion-input  style="display: none;" [(ngModel)]="user_id"></ion-input>
+  <ion-input  style="display: none;" [(ngModel)]="item_location"></ion-input>
+  <ion-input  style="display: none;" [(ngModel)]="identification"></ion-input>
+  <ion-input  style="display: none;" [(ngModel)]="codeacces"></ion-input>
+  <ion-input  style="display: none;" [(ngModel)]="phone_number"></ion-input>
+  <ion-input style="display: none;" [(ngModel)]="type_piece"></ion-input>
+ 
+  <style>
+    .card-image {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      vertical-align: top;
+      float: right;
+      margin-left: 10px;
+    }
+  </style>
+ <style type="text/css">
+  #text {
+    animation: Text 0.5s infinite; /* Réduction de la durée à 0.5 secondes */
+  }
+
+  @keyframes Text {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+</style>
+
+    <ion-segment  *ngIf="personne!='admin'" [(ngModel)]="pet" mode="ios" style="background-color: #fcb800;">
+      <ion-segment-button *ngIf="personne!='admin'" value="caissea" >
+        <ion-icon name="cart"></ion-icon>
+        Caisse
+      </ion-segment-button>
+    
+      <ion-segment-button value="puppiess" (click)="goToRecherchePhoto()">
+        <ion-icon *ngIf="nbrerecus==0" class="card-image" name="mail" style="color:greenyellow"></ion-icon>
+        <ion-icon *ngIf="nbrerecus>=1" id="text" class="card-image" name="mail" style="color:red"></ion-icon>
+         Stock
+      </ion-segment-button>
+     
+      
+    </ion-segment>
+    <div [ngSwitch]="pet">
+      <ion-list class="home-content"  *ngSwitchCase="'caissea'" >
+        <ion-card style="background-color: #03224c; margin-top: 1px;" *ngIf="personne!='admin'">
+  
+          <!-- HEADER DU CARD -->
+          <ion-card-header style="display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 8px;">
+            
+            <!-- Colonne Gauche (Montant, Mois & Poids) -->
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <ion-card-title style="color: #fff; font-size: 9pt;">
+                Boutique : <b style="color: #fcb800;">{{ identification }}</b>
+              </ion-card-title>
+              <ion-card-title style="color: #fff; font-size: 9pt;">
+                Montant : <b style="color: #fcb800;">{{ formatMoney(totalvente) }} FCFA</b>
+              </ion-card-title>
+        
+              <ion-card-title style="color: #fff; font-size: 9pt;">
+                Mois : <b style="color: #fcb800;">{{ getCurrentMonth() }}</b>
+              </ion-card-title>
+        
+              <ion-card-subtitle style="color: #fff; font-size: 9pt;">
+                 Poids: <b>{{ formatWithSpace(nbrepoids) }} g</b>
+              </ion-card-subtitle>
+            </div>
+        
+            <!-- Colonne Droite (Achats & Points) -->
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px;">
+              <ion-card-subtitle style="color: yellow; font-size: 9pt;">
+                Achats: <b>{{ formatWithSpace(totalachats) }}</b>
+              </ion-card-subtitle>
+        
+              <ion-card-title style="color: yellow; font-size: 10pt;">
+                <b>{{ formatPoints(totalpoints) }}</b> pts
+              </ion-card-title>
+            </div>
+        
+          </ion-card-header>
+        
+          <!-- IMAGE CENTRÉE -->
+          <div style="display: flex; justify-content: center; margin-top: 5px;">
+            <img *ngIf="codeacces=='23701'" style="width: 55px; height: 45px;" src="../../assets/23701.jpeg" alt="">
+          </div>
+        
+          <!-- FOOTER AVEC BOUTON -->
+          <ion-footer style="background-color: #03224c; padding: 8px;">
+            <ion-button expand="full" color="warning" (click)="scanQRCode()">
+              <ion-icon name="cart" slot="start"></ion-icon>
+              <span>{{ nbrepiece }} articles</span>
+            </ion-button>
+          </ion-footer>
+        
+        </ion-card>
+        
+        
+        
+        <ion-card style="background-color: #03224c; margin-top: 1px;" *ngIf="personne == 'admin'">
+          <ion-card-header>
+            <ion-input style="display: none;" [(ngModel)]="datedebuts"></ion-input>
+            <ion-input style="display: none;" [(ngModel)]="datedefins"></ion-input>
+        
+            <!-- Affichage de l'image en fonction du code d'accès -->
+            <img *ngIf="codeacces=='23701'" style="width: 80px;height:60px;float: right;" src="../../assets/23701.jpeg" alt="">
+            <img *ngIf="codeacces=='23685'" style="width: 80px;float: right;" src="../../assets/23685.jpeg" alt="">
+            <!-- Ajoutez d'autres images si nécessaire -->
+        
+          <!-- Affichage des informations récupérées -->
+    <ion-card-title style="color: #fff;font-size: 10pt;">
+      Information Compte<br>
+      <!-- Vérifier si les informations du compte existent -->
+      <b style="color: #fcb800;">
+        {{ customerstra && customerstra.length > 0 ? customerstra[0]?.full_name : 'Aucune carte trouvée' }}
+      </b>
+    </ion-card-title>
+        
+            <ion-card-title style="color: #fff;font-size: 10pt;">
+              Mois <b style="color: #fcb800;">{{ getCurrentMonth() }}</b>
+            </ion-card-title>
+        
+            <!-- Affichage du solde actuel -->
+            <ion-card-title style="color: yellow;font-size: 11pt;">
+              <b>Solde Actuel</b> {{ customerstra[0]?.solde_actuel || 0 }} FCFA
+            </ion-card-title>
+        
+          </ion-card-header>
+        </ion-card>
+        
+        <ion-slides *ngIf="description=='vendeur' || description=='superviseur'" pager="false" [options]="slideOpts" #slides (ionSlideDidChange)="slideChanged()">
+          <ion-slide  *ngIf="description=='vendeur'">
+            <!-- Contenu de votre deuxième diapositive -->
+            <ion-tab-button tab="speakers" (click)="ventebarcode()">
+              <ion-icon class="circle-icon" name="barcode" style="color: #03224c; font-size: 18px;"></ion-icon>
+              <ion-label style="color: #03224c; font-weight: bold;">Ventes</ion-label>
+            </ion-tab-button>
+          </ion-slide>
+
+          <ion-slide  *ngIf="description=='vendeur'" style="display: none;">
+            <!-- Contenu de votre deuxième diapositive -->
+            <ion-tab-button tab="speakers" (click)="ventegros()">
+              <ion-icon class="circle-icon" name="pricetag" style="color: #03224c; font-size: 18px;"></ion-icon>
+              <ion-label style="color: #03224c; font-weight: bold;">Vente  Gros</ion-label>
+            </ion-tab-button>
+          </ion-slide>
+
+          
+          
+          <ion-slide  *ngIf="description=='vendeur'">
+            <!-- Contenu de votre première diapositive -->
+            <ion-tab-button tab="schedule" (click)="faireachats()">
+              <ion-icon class="circle-icon" name="wallet" style="color: #03224c; font-size: 18px;"></ion-icon>
+              <ion-label style="color: #03224c; font-weight: bold;">Achats</ion-label>
+            </ion-tab-button>
+           
+          </ion-slide>
+        
+         
+         <ion-slide  *ngIf="description=='vendeur'" style="display: none;">
+          <ion-tab-button tab="schedule" (click)="rangoux()">
+           <ion-icon class="circle-icon" name="person" style="color: #03224c; font-size: 18px;"></ion-icon>
+           <ion-label style="color: #03224c; font-weight: bold;">Rangoux </ion-label>
+         </ion-tab-button>
+       </ion-slide>
+
+       <ion-slide  *ngIf="description=='vendeur'" style="display: none;">
+        <ion-tab-button tab="schedule" (click)="stockboutique()">
+         <ion-icon class="circle-icon" name="cart" style="color: #03224c; font-size: 18px;"></ion-icon>
+         <ion-label style="color: #03224c; font-weight: bold;">Vente Poids </ion-label>
+       </ion-tab-button>
+     </ion-slide>
+
+      
+       
+      <ion-slide  *ngIf="description=='vendeur'">
+        <ion-tab-button tab="schedule" (click)="rapports()">
+         <ion-icon class="circle-icon" name="document" style="color: #03224c; font-size: 18px;"></ion-icon>
+         <ion-label style="color: #03224c; font-weight: bold;">Rapports</ion-label>
+       </ion-tab-button>
+      </ion-slide>
+      <ion-slide  *ngIf="description=='vendeur'">
+        <ion-tab-button tab="schedule" (click)="photos()">
+         <ion-icon class="circle-icon" name="camera" style="color: #03224c; font-size: 18px;"></ion-icon>
+         <ion-label style="color: #03224c; font-weight: bold;">U-Photos</ion-label>
+       </ion-tab-button>
+      </ion-slide>
+    
+      <ion-slide *ngIf="description=='superviseur'">
+        <ion-tab-button tab="schedule" (click)="inventaire()">
+         <ion-icon class="circle-icon" name="wallet" style="color: #03224c; font-size: 18px;"></ion-icon>
+         <ion-label style="color: #03224c; font-weight: bold;">Inventaire </ion-label>
+       </ion-tab-button>
+     </ion-slide>
+     
+        
+      
+        
+          <!-- Ajoutez d'autres ion-slide avec le contenu correspondant -->
+        
+         
+        </ion-slides>
+        
+        
+        
+            
+      </ion-list>
+
+
+    </div>
+  
+
+</ion-header>
+<ion-content>
+
+  <!-- Bouton pour ouvrir le scanner -->
+  <!-- Afficher les boutons supplémentaires si les données sont bien récupérées -->
+  
+  
+
+   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Pull to refresh"
+      refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+  <div [ngSwitch]="pet">
+
+    <ion-list class="home-content"  *ngSwitchCase="'puppiess'" >
+      
+      <ion-list>
+        <ion-item>
+          <ion-label>Date debut</ion-label>
+          <ion-datetime [(ngModel)]="heure" displayFormat="YYYY-MM-DD"></ion-datetime>
+        </ion-item>
+        <ion-item>
+          <ion-label>Date fin</ion-label>
+          <ion-datetime [(ngModel)]="heure2" displayFormat="YYYY-MM-DD"></ion-datetime>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>État de la facture</ion-label>
+          <ion-select [(ngModel)]="selectedInvoiceStatus">
+            <ion-select-option value="non">Non validée</ion-select-option>
+            <ion-select-option value="oui">Validée</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-list *ngIf="customersfacture && customersfacture.length > 0">
+          <ion-item-sliding *ngFor="let customer of customersfacture" lines="none">
+            <ion-item-options side="start">
+              <ion-item-option (click)="voirbijoux(customer.receiving_id)">voir les bijoux</ion-item-option>
+            </ion-item-options>
+            <ion-item>
+              <ion-avatar slot="end" style="margin-right: 20px;">
+                <ion-badge style="color: #fcb800; font-size: 12pt; font-weight: bold;">
+                  {{formatWithSpace(customer.poids )}} (g) <br>
+                  {{formatWithSpace(customer.quantity )}} (p)
+                </ion-badge>
+                <ion-badge style="color: #fcb800; font-size: 12pt; font-weight: bold; display: none;">En attente</ion-badge>
+              </ion-avatar>
+              <ion-label>
+                <h1  *ngIf="customer.poids < 0" style="color: white; background-color: red;">Transferts</h1>
+                <h1  *ngIf="customer.poids > 0 " style="color: #000; background-color: #34A853;">Arrivages</h1>
+                <h1 style="font-weight: bold; color: #fcb800;">Nº Facture: {{customer.receiving_id}}</h1>
+                <h2 style="font-weight: bold; color: #fcb800;">Fournisseur: {{customer.username}}</h2>
+                <h2 style="font-weight: bold; color: #fcb800;">Date Entrée: {{customer.receiving_time}}</h2>
+                <h2>Total Poids: {{formatWithSpace(customer.poids)}} (g)</h2>
+                <h2>Total Pieces: {{customer.quantity}} (p)</h2>
+                <h2>Total barcode: {{customer.barcode}} (p)</h2>
+                <h2  *ngIf="customer.etat_actuel == 'non'" style="color: white; background-color: red;">En attente</h2>
+                <h2  *ngIf="customer.etat_actuel == 'oui'" style="color: #000; background-color: #34A853;">Facture validée</h2>
+              </ion-label>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option (click)="validerStock(customer)">Valider le stock</ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        </ion-list>
+        <ion-item *ngIf="!customersfacture || customersfacture.length === 0">
+          Aucune facture à valider.
+        </ion-item>
+                </ion-list>
+      
+    </ion-list>
+    <ion-list class="home-content"  *ngSwitchCase="'puppies'" >
+      
+ 
+  <ion-list style="margin-top: 100px;">
+   
+   
+    <ion-item-sliding *ngFor="let customer of customers">
+      
+      <ion-item-options side="start">
+        <ion-item-option style="margin-top: 35px;font-weight: bold;" color="danger" (click)="delCustomers(customer.num_sale)">Annuler</ion-item-option>
+      </ion-item-options>
+      <ion-item-divider color="danger">
+        <ion-label style="font-weight: bold;font-size: 8pt;">
+          <ion-icon name="qr-scanner" size="small"></ion-icon> {{customer.name}} - ({{customer.type_or}} - <b style="color: blueviolet;">|</b> => {{customer.category}} ) =><b style="font-size: 12pt;" *ngIf="customer.location_id==33" >Habib</b><b style="font-size: 12pt;" *ngIf="customer.location_id==7" >solution</b><b style="font-size: 12pt;" *ngIf="customer.location_id==8" >marie</b>
+        </ion-label>
+      </ion-item-divider>
+      <ion-item>
+       
+        <ion-label style="font-weight: bold;font-size: 8pt;"> Poids : {{customer.poids}} ( g ) | Prix(g) : {{customer.item_unit_price}} </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+
+        <ion-item-option style="display: none;" color="secondary" (click)="showCustomer(customer.num_sale,customer.name,customer.item_unit_price)">Voir</ion-item-option>
+     
+        <ion-item-option (click)="updateCustomer(customer.num_sale,customer.name,customer.item_unit_price,customer.prix_vente_g,customer.poids)" style="margin-top: 35px;font-weight: bold;" color="success">Prix de vente</ion-item-option>
+
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+  
+</ion-list>
+
+
+
+
+<ion-card style="background-color: #03224c; margin-top: 1px;border-radius: 10px;margin-top: 12px;" >
+
+  <ion-card-header style="text-align: center;" *ngIf="pet === 'cherche'">
+     <!-- Champ de recherche Prénom et Nom du Père -->
+  <div class="input-container">
+    <ion-icon name="search"></ion-icon>
+    <ion-input style="color: #fff;" type="text" placeholder="Indiquer le poids" [(ngModel)]="poidschercher" required></ion-input>
+  </div>
+
+  <!-- Champ de recherche Prénom et Nom de la Mère -->
+  <div class="input-container">
+    <ion-label>Sélectionnez un stock</ion-label>
+    <ion-select style="color: #fff;" [(ngModel)]="selectedStock" required>
+      <ion-select-option value="27">Stock Niaga Wade</ion-select-option>
+      <ion-select-option value="25">Stock Dame Diallo</ion-select-option>
+      <ion-select-option value="8">Stock Serigne Mbacke</ion-select-option>
+      <ion-select-option value="18">Stock Bakeury Niass</ion-select-option>
+      <ion-select-option value="20">Stock Cheikh Pene</ion-select-option>
+      <ion-select-option value="39">Stock Khadim Mbacke</ion-select-option>
+      <ion-select-option value="28">Stock Issa Thiam</ion-select-option>
+      <ion-select-option value="40">Stock Khadim Gueye</ion-select-option>
+      <ion-select-option value="50">Stock Sala Niang</ion-select-option>
+      <!-- Ajoutez d'autres stocks ici... -->
+    </ion-select>
+  </div>
+  
+
+  <!-- Champ de recherche Nom de l'Enfant -->
+  <div class="input-container">
+    <ion-label>Sélectionnez un type de bijou</ion-label>
+    <ion-select style="color: #fff;" [(ngModel)]="selectedType" required>
+      <ion-select-option value="Bagues">Bagues</ion-select-option>
+      <ion-select-option value="Bracelet bague">Bracelet bague </ion-select-option>
+      <ion-select-option value="Reparation">Reparation </ion-select-option>
+      <ion-select-option value="Piece">Piece </ion-select-option>
+      <ion-select-option value="Bracelets">Bracelets</ion-select-option>
+      <ion-select-option value="Boucle d'oreille">Boucle d'oreille</ion-select-option>
+      <ion-select-option value="Fetiche">Fetiche</ion-select-option>
+      <ion-select-option value="Ensemble">Ensemble</ion-select-option>
+      <ion-select-option value="Fetiches Bagues">Fetiches Bagues</ion-select-option>
+      <ion-select-option value="Ceinture">Ceinture</ion-select-option>
+      <ion-select-option value="Gourmette">Gourmette</ion-select-option>
+      <ion-select-option value="Contre Vice">Contre Vice</ion-select-option>
+      <ion-select-option value="Bouton Manchette">Bouton Manchette</ion-select-option>
+      <ion-select-option value="Colliers">Colliers</ion-select-option>
+      <ion-select-option value="Pendentifs">Pendentifs</ion-select-option>
+      <ion-select-option value="Chaines">Chaines</ion-select-option>
+      <ion-select-option value="Vice">Vice</ion-select-option>
+      <ion-select-option value="Parrures">Parrures</ion-select-option>
+      <ion-select-option value="Sautoirs">Sautoirs</ion-select-option>
+      <ion-select-option value="Diamant">Diamant</ion-select-option>
+      <ion-select-option value="Pierre">Pierre</ion-select-option>
+      <ion-select-option value="Piercing">Piercing</ion-select-option>
+      <ion-select-option value="Montres">Montres</ion-select-option>
+      <ion-select-option value="Chapelet">Chapelet</ion-select-option>
+      <!-- Ajoutez d'autres types de bijoux ici... -->
+    </ion-select>
+  </div>
+  
+
+
+  <ion-button (click)="verif2()" expand="block" color="danger" style="color: #000; font-weight: bold;">
+    <ion-icon name="camera" style="font-weight: bold; font-size: 24px;"> </ion-icon>  
+      Rechercher Photo
+  </ion-button>
+   
+  </ion-card-header>
+
+
+  
+  
+</ion-card>
+
+
+<ion-list class="home-content" *ngSwitchCase="'cherche'">
+     
+      
+  <ion-list class="home-content">
+    <ion-item-sliding *ngFor="let customer of customersbijoux">
+      <!-- Afficher le nombre de correspondances trouvées -->
+<div class="correspondance-count">
+
+</div>
+      <ion-card>
+        <ion-item>
+          <img src="https://bijouterielahat.com/public/uploads/item_pics/{{customer.pic_filename}}" alt="NO PHOTO" 
+               *ngIf="customer.pic_filename; else noPhoto">
+        </ion-item>
+        
+        <ng-template #noPhoto>
+          <ion-item>
+            <img src="../../assets/nophoto.png"  alt="Default Photo">
+          </ion-item>
+        </ng-template>
+        
+        
+        <ion-card-header style="background-color: yellow;">
+          <ion-card-title style="font-weight: bold; color: #000;"> {{customer.name}} => ({{customer.type_or}})</ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="parameter-container">
+            Poids Bijoux : <ion-icon name="person" color="primary"></ion-icon>
+             {{customer.poids}}
+           </div>
+           <div class="parameter-container">
+            Qte : <ion-icon name="person" color="primary"></ion-icon>
+             {{customer.quantity}}
+           </div>
+          <!-- Sexe -->
+          <div class="parameter-container">
+           Stock Actuel : <ion-icon name="time" color="primary"></ion-icon>
+            {{customer.location_name}}
+          </div>
+          <div class="parameter-container">
+            Modele : <ion-icon name="pricetag" color="primary"></ion-icon>
+             {{customer.modele}}
+           </div>
+        
+        
+          
+          
+          </ion-card-content>
+          
+          
+                <!-- Teint -->
+        
+      </ion-card>
+    </ion-item-sliding>
+
+       <!-- Afficher "Aucune correspondance trouvée" si aucun résultat n'est disponible -->
+
+  </ion-list>
+
+ 
+</ion-list>
+
+
+
+
+<ion-list class="home-content"  *ngSwitchCase="'caissea'" >
+  
+
+  <ion-list style="margin-top: 5px;">
+    
+    
+ 
+    
+    <ion-item-sliding *ngFor="let customer of customers" >
+     
+      
+
+      <ion-item-options side="start">
+        <ion-item-option style="margin-top: 35px;font-weight: bold;" color="danger" (click)="delCustomers(customer.num_sale,customer.item_ids)">Annuler</ion-item-option>
+      </ion-item-options>
+    
+      <ion-item-divider   style="background-color: #03224c;color: #fcb800;">
+        <b *ngIf="customer.identificationb=='SC'">BIJOUX SC</b> <b *ngIf="customer.identificationb=='PK'"> BIJOUX PK</b> |  {{customer.name}} - ({{customer.type_or}})
+      </ion-item-divider>
+      <ion-item style="background-color: #fcb800">
+       
+        <ion-label>
+          
+          <h2   style="font-weight: bold;color: #000;">CAT : {{customer.category}}</h2>
+          <h2 style="font-weight: bold;color: #000;">REF : {{customer.item_ids}}</h2>
+          <h2 style="font-weight: bold;color: #000;"  *ngIf="customer.item_unit_price==0">PRIX : <b  *ngIf="customer.item_unit_price==0" id="text"> {{formatMoney(customer.item_unit_price )}}</b> FCFA</h2>
+          <h2 style="font-weight: bold;color: #000;" *ngIf="customer.item_unit_price>0">PRIX : <b  *ngIf="customer.item_unit_price>0"> {{formatMoney(customer.item_unit_price )}}</b> FCFA</h2>
+          <p style="font-weight:bold;color: #000;">Poids :  {{customer.poidsvendu}} ( g )</p>
+          <p style="font-weight:bold;color: #000;">TYPE :  {{customer.systeme_vente}} </p>
+          <p style="font-weight:bold;color: #000;">Stock :  {{customer.location_name}} </p>
+          <p *ngIf="customer.option_bijoux==1" style="font-weight:bold;color: #000;">Transfert : <b style="color: green;">Activé</b> </p>
+          <p style="font-weight:bold;color: #000;display: none;">lOCATION :  {{customer.locationbijoux}} </p>
+        </ion-label>
+        <img src="https://bijouterielahat.com/public/uploads/item_pics/{{customer.pic_filename}}" style="width: 100px; height: auto; margin-left: 20px;" alt="NO PHOTO">
+      </ion-item>
+   
+    
+      
+
+      <ion-item-options side="end">
+
+        <ion-item-option style="display: none;" color="secondary" (click)="showCustomer(customer.num_sale,customer.name,customer.item_unit_price)">Voir</ion-item-option>
+        <ion-item-option  *ngIf="customer.systeme_vente=='barcode'" (click)="updateCustomer(customer.num_sale,customer.name,customer.item_unit_price,customer.unit_price,customer.poidsvendu,customer.locationbijoux)" style="margin-top: 35px;font-weight: bold;" color="success">Prix de vente</ion-item-option>
+        <ion-item-option  *ngIf="customer.systeme_vente=='vpoids'"  (click)="updateCustomerpoids(customer.num_sale,customer.name,customer.item_unit_price,customer.unit_price,customer.locationbijoux,customer.systeme_vente,customer.poids,customer.quantity,customer.item_ids)" style="margin-top: 35px;font-weight: bold;" color="success">Prix et Poids</ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+
+    <ion-button *ngIf="nbrepiece >= 1" (click)="verfiftransfer()" expand="full" color="primary" style="margin-top: 20px;display: none;">
+      <ion-icon name="basket" size="large" style="animation: rotate 2s infinite;"> </ion-icon> 
+      Transferer Les bijoux
+    </ion-button>
+    
+        
+  </ion-list>
+  
+</ion-list>
+
+
+<ion-list class="home-content"  *ngSwitchCase="'kittens'" >
+  
+  
+  <ion-tabs class="btntabs" style="margin-top: 5px;border-top: 3px solid teal;border-bottom: 2px solid #fcb800;width: 90%;margin-left: 5%;height: 80px;border-radius: 5px;">
+    <!-- Tab bar -->
+    <ion-tab-bar slot="bottom"  style="background-color: #fcb800;height: 70px;">
+      <ion-tab-button  style="border: 1px solid #000;"  (click)="scanAchat()" >
+        <ion-icon name="barcode" style="color: red;" ></ion-icon>
+        <ion-label style="font-weight: bold;color: rgb(37, 37, 37);">Achats Or</ion-label>
+      </ion-tab-button>
+  
+      <ion-tab-button  style="border: 1px solid #000;" (click)="inventairer()">
+        <ion-icon name="calendar" style="color: green;"></ion-icon>
+        <ion-label style="font-weight: bold;color: rgb(37, 37, 37);">Inventaire</ion-label>
+      </ion-tab-button>
+  
+      <ion-tab-button  style="border: 1px solid #000;" (click)="autre()">
+        <ion-icon name="qr-scanner" style="color: rgb(16, 61, 87);"></ion-icon>
+        <ion-label style="font-weight: bold;color: rgb(37, 37, 37);">Autre</ion-label>
+      </ion-tab-button>
+  
+     
+    </ion-tab-bar>
+  
+  </ion-tabs>
+
+  <ion-list style="margin-top: 100px;">
+
+      <ion-card *ngIf="nbrepiece==0"  style="background-color: #fff;margin-top: 20px;display: none;" >
+       
+      <ion-card-content>
+        <h2 style="text-align: center;color: #000;font-weight: bold;"><ion-icon name="cart" size="large"></ion-icon>  Aucun Achat en or  ?</h2> 
+      </ion-card-content>
+    </ion-card>
+   
+  </ion-list>
+  
+</ion-list>
+</div>
+
+
+</ion-content>
+
+
+
+<ion-footer  style="background-color: #fff;margin-bottom: -15px;" color="primary" id="footer">
+  <div [ngSwitch]="pet">
+    <ion-list class="home-content"  *ngSwitchCase="'caissea'" >
+      <ion-grid *ngIf="isEveryItemPriceValid()">
+        <ion-row>
+          <ion-col size="6">
+            <ion-button (click)="showAlert()" expand="full" color="success">
+              <ion-icon name="send"></ion-icon> Envoyer Caisse
+            </ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button (click)="showAlert2()" expand="full" color="danger">
+              <ion-icon name="send"></ion-icon> Placer en Rangoux
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+      
+    </ion-list>
+    <ion-list class="home-content"  *ngSwitchCase="'puppiess'" >
+      <ion-card style="background-color: #f5f5f5; border-radius: 10px; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);">
+        <ion-card-header style="border-bottom: 2px solid #e0e0e0;">
+          <ion-card-subtitle *ngIf="personne !== 'admin'" style="font-weight: bold; font-size: 14pt; color: #333;">
+            État Inventaire
+          </ion-card-subtitle>
+          <ion-card-title *ngIf="personne !== 'admin'" style="text-align: left; font-size: 14pt; color: #333;">
+            <ion-icon name="clipboard"></ion-icon> Total Poids : {{totalstockpoids}} (g)
+          </ion-card-title>
+          <ion-card-title *ngIf="personne !== 'admin'" style="text-align: left; font-size: 14pt; color: #333;">
+            <ion-icon name="clipboard"></ion-icon> Total Pièces : {{totalstockpiece}} (p)
+          </ion-card-title>
+        </ion-card-header>
+      </ion-card>
+      
+    </ion-list>
+  
+  
+  </div>
+   
+</ion-footer>
+
+<script src="https://unpkg.com/ionicons@latest/dist/ionicons.js"></script>
+
+
+
+

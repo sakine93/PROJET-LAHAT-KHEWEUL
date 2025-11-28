@@ -1,0 +1,118 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mon Compte</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <!-- Rubrique Mon Compte -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title><ion-icon name="person-circle"></ion-icon> {{first_name}} {{last_name}}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item (click)="changepassword()">
+          <ion-icon name="key"></ion-icon>
+          <ion-label>Changer le code secret</ion-label>
+        </ion-item>
+        <ion-item (click)="mespoints()" style="display: none;">
+          <ion-icon name="person"></ion-icon>
+          <ion-label>Consulter Mes Points</ion-label>
+        </ion-item>
+        <ion-item (click)="barcoder()" style="display: none;">
+          <ion-icon name="barcode"></ion-icon>
+          <ion-label>Barcoder Stock</ion-label>
+        </ion-item>
+        <!-- Autres items du menu Mon Compte -->
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Rubrique Assistance -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Gestion des ventes</ion-card-title>
+    </ion-card-header>
+    <ion-card-content  *ngIf="description=='vendeur'">
+      <ion-list>
+        <ion-item (click)="choixtitre()">
+          <ion-icon name="wallet"></ion-icon>
+          <ion-label>Ventes Par Poids</ion-label>
+        </ion-item>
+        <ion-item style="display: none;" (click)="faireachat()">
+          <ion-icon name="wallet"></ion-icon>
+          <ion-label>Achats Or</ion-label>
+        </ion-item>
+        <ion-item (click)="reportinv()">
+          <ion-icon name="person"></ion-icon>
+          <ion-label> Mon Inventaire</ion-label>
+        </ion-item>
+        <ion-item (click)="historiquevente()">
+          <ion-icon name="document"></ion-icon>
+          <ion-label>Rapports de Ventes</ion-label>
+        </ion-item>
+       
+        <ion-item (click)="historiqueachats()">
+          <ion-icon name="document"></ion-icon>
+          <ion-label>Rapports D'achats</ion-label>
+        </ion-item>
+        <!-- Autres items du menu Assistance -->
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+  
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Autres</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item (click)="proseslogout()">
+          <ion-icon name="log-out"></ion-icon>
+          <ion-label>Deconexion</ion-label>
+        </ion-item>
+    
+        <!-- Autres items du menu Assistance -->
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Rubrique Notification -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Notification</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label>Activer / Désactiver </ion-label>
+          <ion-toggle [(ngModel)]="notificationEnabled"></ion-toggle>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Rubrique A PROPOS -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>A PROPOS</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label>Version: 1.0.0</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Conditions générales</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mes Factures Recus</ion-title>
+   
+    <ion-buttons slot="start" (click)="menuApp()">
+      <ion-icon slot="icon-only" name="menu"></ion-icon>
+    </ion-buttons>
+    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+
+   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Pull to refresh"
+      refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+  
+  <ion-list>
+    <ion-item>
+      <p>Stock de {{username}}</p>
+      <ion-input type="text" [(ngModel)]="item_location" placeholder="location"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Date debut</ion-label>
+    </ion-item>
+
+    <ion-item>
+    
+      <ion-input type="date" [(ngModel)]="daterecustock" placeholder="Cherche date"></ion-input><ion-icon name="checkmark-circle-outline" ></ion-icon>
+    </ion-item>
+    <ion-item>
+      <ion-label>Date Fin</ion-label>
+    </ion-item>
+    <ion-item>
+    
+      <ion-input type="date" [(ngModel)]="datefinstock" placeholder="Cherche date"></ion-input><ion-icon name="checkmark-circle-outline" ></ion-icon>
+    </ion-item>
+    <ng-container *ngIf="customers.length === 0; else stockEntries">
+      <div class="no-stock-message">
+        Aucun stock reçu pour cette période.
+      </div>
+    </ng-container>
+    
+    <ng-template #stockEntries>
+      <ion-list>
+
+        <ion-item-sliding *ngFor="let customer of customers">
+     
+      
+
+          <ion-item-options side="start">
+            <ion-item-option style="margin-top: 35px;font-weight: bold;" color="danger" (click)="facture(customer.receiving_id)">VOIR FACTURE</ion-item-option>
+          </ion-item-options>
+          <ion-item-divider style="background-color: #03224c;color: #fcb800;">
+           FACTURE  {{customer.receiving_id}}  => <b style="font-size: 12pt;" *ngIf="customer.item_location==7" >Stock Boutique</b><b style="font-size: 12pt;" *ngIf="customer.item_location==41" >Stock Rangou</b><b style="font-size: 12pt;" *ngIf="customer.item_location==42" >Stock Vente detaillé</b><b style="font-size: 12pt;" *ngIf="customer.item_location==20" >Stock Cheikh Pene</b><b style="font-size: 12pt;" *ngIf="customer.item_location==35" >Ahmeth Sy</b><b style="font-size: 12pt;" *ngIf="customer.item_location==18" >Beukheury</b><b style="font-size: 12pt;" *ngIf="customer.item_location==25" >Dame Diallo</b><b style="font-size: 12pt;" *ngIf="customer.item_location==28" >Stock Issa </b><b style="font-size: 12pt;" *ngIf="customer.item_location==23" >Stock Mamadou</b><b style="font-size: 12pt;" *ngIf="customer.item_location==26" >Modou Sylla</b><b style="font-size: 12pt;" *ngIf="customer.item_location==27" >Saliou Niang</b><b style="font-size: 12pt;" *ngIf="customer.item_location==8" >Serigne Macke</b><b style="font-size: 12pt;" *ngIf="customer.item_location==37" >Sortie Poids Barcode </b>
+          </ion-item-divider>
+          <ion-item style="background-color: #fcb800">
+            <ion-icon  name="image" slot="start"  (click)="voirimage(customer.pic_filename,customer.item_ids)"></ion-icon>
+            <ion-label>
+              <h2 style="font-weight: bold;color: #000;"> <ion-icon name="time"></ion-icon> Barcodé le : {{customer.receiving_time}}</h2>
+              <h2 style="font-weight: bold;color: #000;">POIDS : {{customer.totalpoids}} (g)</h2>
+              <h2 style="font-weight: bold;color: #000;">PIECES : {{customer.totalpiece}} (p)</h2>
+              <h2 style="font-weight: bold;color: #000;" *ngIf="customer.etat_stock == 1"> <ion-icon name="checkmark-circle-outline"></ion-icon> <ion-badge style="color: green;background-color: aliceblue;"> Facture Validé </ion-badge> </h2>
+              <h2 style="font-weight: bold;color: #000;" *ngIf="customer.etat_stock == 0"><ion-icon name="close" size="small"></ion-icon>  <ion-badge style="color: red;background-color: aliceblue;"> Non Confirmé </ion-badge> </h2>
+            
+            </ion-label>
+          </ion-item>
+       
+        
+          
+    
+          <ion-item-options side="end">
+    
+         
+         
+            <ion-item-option (click)="validateStock(customer.receiving_id)" color="success">VALIDER  </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+
+             </ion-list>
+    </ng-template>
+    
+    <style>
+      .no-stock-message {
+        text-align: center;
+        padding: 20px;
+        font-weight: bold;
+        font-size: 14pt;
+        color: red;
+      }
+    </style>
+    
+  </ion-list>
+
+
+  
+ 
+</ion-content>
+<ion-footer>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon> Retour
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

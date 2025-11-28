@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Contact Islam 1</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Pull to refresh"
+      refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+  <ion-item-sliding *ngFor="let contact of customers">
+     
+      
+
+
+    <ion-item-divider style="background-color: #03224c;color: #fcb800;">
+    <ion-icon name="call" style="color: #fcb800;"></ion-icon> {{contact.phone_number}}
+    </ion-item-divider>
+    <ion-item style="background-color: #fcb800">
+      <ion-icon  name="person" slot="start"></ion-icon>
+      <ion-label>
+        <h2 style="font-weight: bold;color: #000;">{{contact.first_name}} </h2>
+        <h2 style="font-weight: bold;color: #000;">{{contact.last_name}}</h2>
+       
+      </ion-label>
+     
+    </ion-item>
+ 
+  
+    
+
+    <ion-item-options side="end">
+
+      
+      <ion-item-option >Appeler</ion-item-option>
+      
+    </ion-item-options>
+  </ion-item-sliding>
+
+</ion-content>
+<ion-footer>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon> IMPORTER SUR TELEPHONE
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,65 @@
+import { NgModule } from '@angular/core';
+import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'home', loadChildren: () => import('./home/home.module').then(m => m.HomePageModule) },
+  { path: 'login', loadChildren: () => import('./login/login.module').then(m => m.LoginPageModule) },
+  { path: 'register', loadChildren: () => import('./register/register.module').then(m => m.RegisterPageModule) },
+  { path: 'setting', loadChildren: () => import('./setting/setting.module').then(m => m.SettingPageModule) },
+  { path: 'customer', loadChildren: () => import('./customer/customer.module').then(m => m.CustomerPageModule) },
+  { path: 'addcustomer', loadChildren: () => import('./addcustomer/addcustomer.module').then(m => m.AddcustomerPageModule) },
+  { path: 'addcustomer/:id/:name/:desc', loadChildren: () => import('./addcustomer/addcustomer.module').then(m => m.AddcustomerPageModule) },
+  { path: 'showcustomer/:id', loadChildren: () => import('./showcustomer/showcustomer.module').then(m => m.ShowcustomerPageModule) },
+  { path: 'updatecustomer/:id/:name/:desc/:unit_price/:poids/:location_id', loadChildren: () => import('./updatecustomer/updatecustomer.module').then(m => m.UpdatecustomerPageModule) },
+  { path: 'scanbijoux', loadChildren: () => import('./scanbijoux/scanbijoux.module').then(m => m.ScanbijouxPageModule) },
+  { path: 'transfert', loadChildren: () => import('./transfert/transfert.module').then(m => m.TransfertPageModule) },
+  { path: 'achats', loadChildren: () => import('./achats/achats.module').then(m => m.AchatsPageModule) },
+  { path: 'scanachats', loadChildren: () => import('./scanachats/scanachats.module').then(m => m.ScanachatsPageModule) },
+  { path: 'updateachat/:id/:titre', loadChildren: () => import('./updateachat/updateachat.module').then(m => m.UpdateachatPageModule) },
+  { path: 'paramgrammage', loadChildren: () => import('./paramgrammage/paramgrammage.module').then(m => m.ParamgrammagePageModule) },
+  { path: 'paramachat', loadChildren: () => import('./paramachat/paramachat.module').then(m => m.ParamachatPageModule) },
+  { path: 'menu', loadChildren: () => import('./menu/menu.module').then(m => m.MenuPageModule) },
+  { path: 'historiquevente', loadChildren: () => import('./historiquevente/historiquevente.module').then(m => m.HistoriqueventePageModule) },
+  { path: 'historiqueachats', loadChildren: () => import('./historiqueachats/historiqueachats.module').then(m => m.HistoriqueachatsPageModule) },
+  { path: 'inventaire', loadChildren: () => import('./inventaire/inventaire.module').then(m => m.InventairePageModule) },
+  { path: 'scaninventaire', loadChildren: () => import('./scaninventaire/scaninventaire.module').then(m => m.ScaninventairePageModule) },
+  { path: 'barcodes', loadChildren: () => import('./barcodes/barcodes.module').then(m => m.BarcodesPageModule) },
+  { path: 'updateitem/:id/:category/:type_or', loadChildren: () => import('./updateitem/updateitem.module').then(m => m.UpdateitemPageModule) },
+  { path: 'titrevendre', loadChildren: () => import('./titrevendre/titrevendre.module').then(m => m.TitrevendrePageModule) },
+  { path: 'updatecustomerpoids/:id/:name/:desc/:unit_price/:location_id/:systeme_vente/:poids/:quantity/:item_ids', loadChildren: () => import('./updatecustomerpoids/updatecustomerpoids.module').then(m => m.UpdatecustomerpoidsPageModule) },
+  { path: 'scanninginventaire', loadChildren: () => import('./scanninginventaire/scanninginventaire.module').then(m => m.ScanninginventairePageModule) },
+  { path: 'historiquerecu', loadChildren: () => import('./historiquerecu/historiquerecu.module').then(m => m.HistoriquerecuPageModule) },
+  { path: 'updateachatpoids', loadChildren: () => import('./updateachatpoids/updateachatpoids.module').then(m => m.UpdateachatpoidsPageModule) },
+  { path: 'menubijouterie', loadChildren: () => import('./menubijouterie/menubijouterie.module').then(m => m.MenubijouteriePageModule) },
+  { path: 'transfertmenu', loadChildren: () => import('./transfertmenu/transfertmenu.module').then(m => m.TransfertmenuPageModule) },
+  { path: 'facturebijoux/:receiving_id', loadChildren: () => import('./facturebijoux/facturebijoux.module').then(m => m.FacturebijouxPageModule) },
+  { path: 'rapportstock', loadChildren: () => import('./rapportstock/rapportstock.module').then(m => m.RapportstockPageModule) },
+  { path: 'listetransfert', loadChildren: () => import('./listetransfert/listetransfert.module').then(m => m.ListetransfertPageModule) },
+  { path: 'transactionspoints', loadChildren: () => import('./transactionspoints/transactionspoints.module').then(m => m.TransactionspointsPageModule) },
+  { path: 'photo-produit', loadChildren: () => import('./photo-produit/photo-produit.module').then(m => m.PhotoProduitPageModule) },
+  { path: 'miseajourapk', loadChildren: () => import('./miseajourapk/miseajourapk.module').then(m => m.MiseajourapkPageModule) },
+  { path: 'updatecustomerpoidsvd/:id/:name/:desc/:prix_du_g/:location_id', loadChildren: () => import('./updatecustomerpoidsvd/updatecustomerpoidsvd.module').then(m => m.UpdatecustomerpoidsvdPageModule) },
+  { path: 'aida', loadChildren: () => import('./aida/aida.module').then(m => m.AidaPageModule) },
+  { path: 'faturerecu', loadChildren: () => import('./faturerecu/faturerecu.module').then(m => m.FaturerecuPageModule) },
+  { path: 'photo-bijoux', loadChildren: () => import('./photo-bijoux/photo-bijoux.module').then(m => m.PhotoBijouxPageModule) },
+  { path: 'moninventaire', loadChildren: () => import('./moninventaire/moninventaire.module').then(m => m.MoninventairePageModule) },
+  { path: 'bijouxmanquants', loadChildren: () => import('./bijouxmanquants/bijouxmanquants.module').then(m => m.BijouxmanquantsPageModule) },
+  { path: 'imagemodal', loadChildren: () => import('./imagemodal/imagemodal.module').then(m => m.ImagemodalPageModule) },
+  { path: 'menutek', loadChildren: () => import('./menutek/menutek.module').then(m => m.MenutekPageModule) },
+  { path: 'typevente', loadChildren: () => import('./typevente/typevente.module').then(m => m.TypeventePageModule) },
+  { path: 'mespoints', loadChildren: () => import('./mespoints/mespoints.module').then(m => m.MespointsPageModule) },
+  { path: 'changepassword', loadChildren: () => import('./changepassword/changepassword.module').then(m => m.ChangepasswordPageModule) },
+  { path: 'contact', loadChildren: () => import('./contact/contact.module').then(m => m.ContactPageModule) },
+  { path: 'confachatprix', loadChildren: () => import('./confachatprix/confachatprix.module').then(m => m.ConfachatprixPageModule) },
+  { path: 'ventepage', loadChildren: () => import('./ventepage/ventepage.module').then(m => m.VentepagePageModule) },
+  { path: 'systemvente', loadChildren: () => import('./systemvente/systemvente.module').then(m => m.SystemventePageModule) },
+];
+
+@NgModule({
+  imports: [
+    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
+  ],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }

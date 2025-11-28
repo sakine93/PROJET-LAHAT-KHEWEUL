@@ -1,0 +1,53 @@
+// http://ionicframework.com/docs/theming/
+@import '~@ionic/angular/css/core.css';
+@import '~@ionic/angular/css/normalize.css';
+@import '~@ionic/angular/css/structure.css';
+@import '~@ionic/angular/css/typography.css';
+@import '~@ionic/angular/css/display.css';
+@import '~@ionic/angular/css/padding.css';
+@import '~@ionic/angular/css/float-elements.css';
+@import '~@ionic/angular/css/text-alignment.css';
+@import '~@ionic/angular/css/text-transformation.css';
+@import '~@ionic/angular/css/flex-utils.css';
+
+.custom-modals .modal-wrapper {
+    position: absolute;   /* Positionner le modal par rapport à l'écran */
+    bottom: 0;            /* Attacher le modal au bas de la page */
+    left: 0;
+    right: 0;
+    height: 80%;          /* Le modal occupe 50% de la hauteur de l'écran */
+    border-radius: 10px 10px 0 0;  /* Coins arrondis en haut pour un effet élégant */
+  }
+  
+  .custom-modals .modal-content {
+    padding: 10px; /* Padding à l'intérieur du modal */
+    background-color: rgb(204, 82, 82);
+  }
+
+  ::ng-deep .alert-wrapper {
+    position: absolute !important;
+    top: 10% !important; /* Ajuste la hauteur selon tes besoins */
+    transform: translateY(0) !important;
+    max-height: 80vh !important; /* Limite la hauteur à 80% de l'écran */
+    overflow-y: auto !important; /* Active le scroll si le contenu dépasse */
+  }
+
+
+  .custom-modalsh .modal-wrapper {
+    position: absolute;   /* Positionner le modal par rapport à l'écran */
+    bottom: 0;            /* Attacher le modal au bas de la page */
+    left: 0;
+    right: 0;
+    height: 80%;          /* Le modal occupe 50% de la hauteur de l'écran */
+    border-radius: 10px 10px 0 0;  /* Coins arrondis en haut pour un effet élégant */
+  }
+  
+  .custom-modalsh .modal-content {
+    padding: 10px; /* Padding à l'intérieur du modal */
+    background-color: rgb(138, 120, 120);
+  }
+
+  /* global.scss */
+
+  
+  

@@ -1,0 +1,44 @@
+.card {
+    border-radius: 12px;
+    background: #fff;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+  }
+  
+  .actions {
+    margin-top: 10px;
+  }
+  
+  .meta .title {
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .meta .sub {
+    color: #555;
+    margin-top: 4px;
+  }
+  .meta .warn {
+    color: #c0392b;
+  }
+  
+  .photo-zone {
+    margin-top: 12px;
+    width: 100%;
+    height: 240px;
+    border-radius: 10px;
+    background: #f6f7fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .photo-zone img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .photo-zone .empty {
+    color: #7a7a7a;
+    font-style: italic;
+  }

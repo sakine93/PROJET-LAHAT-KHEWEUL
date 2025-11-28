@@ -1,0 +1,23 @@
+/* modal-item.component.scss */
+ion-modal.modal-demi-page {
+    --height: 50%; /* Ajustez cette valeur en fonction de vos besoins */
+    --max-height: 50%; /* Ajustez cette valeur en fonction de vos besoins */
+  }
+/* styles.scss */
+.modal-demi-page {
+    height: 50%;
+    max-height: 50%;
+  }
+/* modal-item.component.scss */
+ion-modal {
+    height: 50%;
+    max-height: 50%;
+  }
+
+  /* styles.scss */
+.demi-page-modal .ion-modal-content {
+    height: 50%;
+    max-height: 50%;
+  }
+  
+      

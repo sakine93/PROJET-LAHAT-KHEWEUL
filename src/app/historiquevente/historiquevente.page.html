@@ -1,0 +1,116 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mes Ventes</ion-title>
+   
+    <ion-buttons slot="start">
+		
+		</ion-buttons>
+    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+
+   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Pull to refresh"
+      refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+  
+  <ion-list>
+    <ion-item color="primary">
+      <p>Vente de {{username}}</p>
+    </ion-item>
+    <ion-item>
+      <ion-input type="date" [(ngModel)]="datevente" placeholder="Cherche date"></ion-input><ion-icon name="checkmark-circle-outline" ></ion-icon>
+    </ion-item>
+    <ion-item>
+      <ion-input type="date" [(ngModel)]="dateventefin" placeholder="Cherche date"></ion-input><ion-icon name="checkmark-circle-outline" ></ion-icon>
+    </ion-item>
+    <ion-item-divider color="success">
+      <ion-label style="font-weight: bold;font-size: 10pt;">
+      TOTAL BIJOUX VENDU PAR {{full_name}}
+      </ion-label>
+    </ion-item-divider>
+    <ion-item-sliding *ngFor="let customer of customers">
+      
+      
+      <ion-item-divider color="danger">
+        <ion-label style="font-weight: bold;font-size: 10pt;">
+         {{customer.sale_time}} => Stock <b style="font-size: 11pt;" *ngIf="customer.item_location==24" >Pape Ndiaye</b><b style="font-size: 11pt;" *ngIf="customer.item_location==7" > Boutique</b><b style="font-size: 11pt;" *ngIf="customer.item_location==41" >Stock Rangou</b><b style="font-size: 11pt;" *ngIf="customer.item_location==42" > Stock Vente Details</b><b style="font-size: 11pt;" *ngIf="customer.item_location==8" >Serigne Macke</b><b style="font-size: 11pt;" *ngIf="customer.item_location==18" >Beukheury Niass</b><b style="font-size: 11pt;" *ngIf="customer.item_location==20" >Stock Cheikh Pene</b><b style="font-size: 11pt;" *ngIf="customer.item_location==23" >Stock Mamadou N</b><b style="font-size: 11pt;" *ngIf="customer.item_location==25" >Dame Diallo</b><b style="font-size: 11pt;" *ngIf="customer.item_location==26" >Modou Sylla</b><b style="font-size: 11pt;" *ngIf="customer.item_location==27" >Niage Wade</b><b style="font-size: 11pt;" *ngIf="customer.item_location==50" >Stock Attente </b><b style="font-size: 11pt;" *ngIf="customer.item_location==28" >Issa Thiam</b>
+        </ion-label>
+      </ion-item-divider>
+      <ion-item>
+       
+        <ion-label style="font-weight: bold;font-size: 10pt;"> Poids Total: {{customer.totalpoids}} ( g ) <br>
+          Pieces Total: {{formatWithSpace(customer.totalpiece )}} ( pieces ) <br>
+          | Total Vente : {{formatWithSpace(customer.totalvente )}} FCFA </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+
+        <ion-item-option color="secondary" (click)="showCustomer(customer.sale_id)" style="margin-top: 35px;font-weight: bold;">Details</ion-item-option>
+     
+       
+      </ion-item-options>
+    </ion-item-sliding>
+  
+    <ion-item-divider color="danger">
+      <ion-label style="font-weight: bold;font-size: 10pt;">
+      TOTAL BIJOUX VENDU SUR VOTRE STOCK
+      </ion-label>
+    </ion-item-divider>
+    <ion-item-sliding *ngFor="let customerautre of customerautres">
+      <ion-item-divider color="danger">
+        <ion-label style="font-weight: bold;font-size: 10pt;">
+         VENDU PAR : <b style="font-size: 11pt;" *ngIf="customerautre.employee_id==2251" >SERIGNE MBACKE</b><b style="font-size: 11pt;" *ngIf="customerautre.employee_id==2255" >NIAGA WADE</b><b style="font-size: 11pt;" *ngIf="customerautre.employee_id==2254" >MODOU SYLLA</b><b style="font-size: 11pt;" *ngIf="customerautre.employee_id==2277" >MAMADOU NIANG</b><b style="font-size: 11pt;" *ngIf="customerautre.employee_id==2278" >ISSA THIAM </b><b style="font-size: 11pt;" *ngIf="customerautre.employee_id==2253" >DAME DIALLO</b><b style="font-size: 11pt;" *ngIf="customerautre.employee_id==2252" >BEKEURY</b><b style="font-size: 11pt;" *ngIf="customerautre.employee_id==2275" >Cheikh Pene</b><b style="font-size: 11pt;" *ngIf="customerautre.employee_id==41640" >Saliou niang</b><b style="font-size: 11pt;" *ngIf="customerautre.employee_id==2389" >Pape Ndiaye</b>
+        </ion-label>
+      </ion-item-divider>
+      
+      <ion-item>
+       
+        <ion-label style="font-weight: bold;font-size: 10pt;"> Poids Total: {{customerautre.totalpoidsautre}} ( g ) <br>
+          Pieces Total: {{formatWithSpace(customerautre.totalpieceautre )}} ( pieces ) <br>
+          | Total Vente : {{formatWithSpace(customerautre.totalventeautre )}} FCFA </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+
+        <ion-item-option color="secondary" (click)="showCustomer(customer.sale_id)" style="margin-top: 35px;font-weight: bold;">Details</ion-item-option>
+     
+       
+      </ion-item-options>
+    </ion-item-sliding>
+    <ion-item *ngFor="let customerautretotal of customerautretotals">
+    <ion-card   style="background-color: #fff;width: 100%;">
+      <ion-card-header>
+        <ion-card-subtitle>Recap Bilan des ventes</ion-card-subtitle>
+        <ion-card-subtitle><b style="font-weight: bold;font-size: 13pt;color: red;">{{formatWithSpace(customerautretotal.totalpoidsautrevendu )}} (g)</b></ion-card-subtitle>
+        <ion-card-subtitle><b style="font-weight: bold;font-size: 13pt;color: red;">{{formatWithSpace(customerautretotal.totalpieceautrevendu )}} (pieces)</b></ion-card-subtitle>
+        <ion-card-title style="text-align: center;">{{formatWithSpace(customerautretotal.totalventeautrevendu  )}} FCFA</ion-card-title>
+      
+      </ion-card-header>
+    
+    </ion-card>
+    </ion-item>
+  </ion-list>
+
+
+  
+ 
+</ion-content>
+<ion-footer class="footer">
+  
+  <ion-grid>
+    <ion-row>
+  
+       <ion-col style="text-align: center"><ion-button (click)="annuler()" expand="block" shape="round" color="danger"><ion-icon name="close"> </ion-icon> Retour au menu </ion-button></ion-col>
+   
+    </ion-row>
+  </ion-grid>
+  
+</ion-footer>

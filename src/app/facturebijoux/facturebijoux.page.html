@@ -1,0 +1,70 @@
+<ion-header style="background-color: #03224c;">
+  <ion-toolbar color="primary">
+    <ion-title>FACTURE STOCK: {{receiving_id}}</ion-title>
+  <h2 style="text-align: center;"><ion-icon name='person'></ion-icon> Compte  (SENGOLD)<br> {{full_name}}</h2>
+  </ion-toolbar>
+  <ion-item lines="none" style="background-color: #fcb800;">
+
+		
+    <ion-label>
+      
+        <ion-item  style="display: none;">
+        <ion-label position="floating" >  </ion-label>
+        <ion-input [(ngModel)]="codeacces"></ion-input>
+        <ion-input [(ngModel)]="item_location"></ion-input>
+      </ion-item>
+    </ion-label>
+
+    <ion-input style="display: none;" [(ngModel)]="receiving_id" disabled="true">FACTURE N0 :</ion-input>
+</ion-item>
+
+
+
+
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Pull to refresh"
+      refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  
+  <ion-item-sliding *ngFor="let customer of customers">
+     
+      
+
+
+    <ion-item-divider style="background-color: #03224c;color: #fcb800;">
+      {{customer.name}} - ({{customer.type_or}})
+    </ion-item-divider>
+    <ion-item style="background-color: #fcb800">
+      <img  style="width: 40px;border-radius: 50%;" *ngIf="customer.pic_filename!=''"   class="main-options__image" src="https://bis1.ovh/Islam1/public/uploads/item_pics/{{customer.pic_filename}}" alt="PAS">
+      <ion-label>
+        <h2 style="font-weight: bold;color: #000;">CAT : {{customer.category}}</h2>
+        <h2 style="font-weight: bold;color: #000;"><ion-icon name="barcode"></ion-icon> : {{customer.item_id}}</h2>
+        <p style="font-weight:bold;color: #000;">Poids :  {{customer.poids}} ( g )</p>
+        <p style="font-weight:bold;color: #000;">Qte :  {{customer.quantity}} ( p )</p>
+      </ion-label>
+    </ion-item>
+ 
+  
+
+  </ion-item-sliding>
+
+
+
+</ion-content>
+
+<ion-footer class="footer">
+  <ion-grid>
+    <ion-row>
+      <ion-col style="text-align: center;float: right;"><ion-button (click)="dismissModal()"   expand="block" shape="round" color="danger"><ion-icon name="clipboard"> </ion-icon> Retour  </ion-button></ion-col>
+
+    </ion-row>
+      </ion-grid>
+    </ion-footer>

@@ -1,0 +1,249 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ titre }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="fermerModal()">
+        <ion-icon size="large" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-input style="display: none;" [(ngModel)]="user_id"></ion-input>
+   
+    <ion-input style="display: none;" [(ngModel)]="item_location"></ion-input>
+    <ion-input style="display: none;" [(ngModel)]="identification"></ion-input>
+  </ion-toolbar>
+  <ion-item lines="none" *ngIf="titre === 'Mon Stock'; else autresContenus">
+
+		
+    <ion-label>
+      
+        <ion-item  style="display: none;">
+        <ion-label position="floating" >  </ion-label>
+        <ion-input [(ngModel)]="codeacces"></ion-input>
+        <ion-input [(ngModel)]="personne"></ion-input>
+        <ion-input [(ngModel)]="identification"></ion-input>
+        <ion-input [(ngModel)]="item_location"></ion-input>
+      </ion-item>
+    </ion-label>
+
+    <ion-segment [(ngModel)]="pet" >
+      <ion-segment-button *ngIf="personne!='admin'" value="caisse"  checked style="background-color: #03224c;font-weight: bold;color: #fff;">
+        <ion-icon name="wallet"></ion-icon>
+        Mon Stock
+      </ion-segment-button>
+    
+      <ion-segment-button value="puppies" style="width: auto;" style="font-weight: bold;background-color: red;color: #fff;">
+        <ion-icon name="search"></ion-icon>
+        Recherche
+      </ion-segment-button>
+      <ion-segment-button value="photos"  style="font-weight: bold;background-color: red;color: #fff;display:none">
+        Photo
+     </ion-segment-button>
+      
+    </ion-segment>
+</ion-item>
+<ion-item lines="none" *ngIf="titre === 'Rangoux'; else autresContenus">
+
+		
+  <ion-label>
+    
+      <ion-item  style="display: none;">
+      <ion-label position="floating" >  </ion-label>
+      <ion-input [(ngModel)]="user_id"></ion-input>
+      <ion-input  [(ngModel)]="user_id2"></ion-input>
+      <ion-input [(ngModel)]="item_location"></ion-input>
+    </ion-item>
+  </ion-label>
+
+  <ion-segment [(ngModel)]="pett3" >
+    <ion-segment-button *ngIf="personne!='admin'" value="rangoux"  checked style="background-color: #03224c;font-weight: bold;color: #fff;">
+      <ion-icon name="wallet"></ion-icon>
+     Bijoux Rangoux
+    </ion-segment-button>
+   
+   
+  
+   
+    <ion-segment-button value="photos"  style="font-weight: bold;background-color: red;color: #fff;display:none">
+      Photo
+   </ion-segment-button>
+    
+  </ion-segment>
+</ion-item>
+</ion-header>
+
+<ion-content>
+
+
+  <ng-container *ngIf="titre === 'Ventes'; else autresContenus">
+ 
+
+    <!-- Cadre avec icône pour montrer l'emplacement de la caméra -->
+    <div style="display: none;" class="cadre-camera" *ngIf="!cameraActive">
+      <ion-img src="../../assets/scan3.gif" alt="Camera Icon"></ion-img>
+    </div>
+
+    <div style="display: none;" class="camera-container" *ngIf="cameraActive">
+      <!-- Cadre de la caméra -->
+      <div class="camera-frame"></div>
+      <!-- Bouton pour fermer la caméra -->
+      <ion-button (click)="fermerCamera()">
+        Fermer la caméra
+      </ion-button>
+    </div>
+
+    <ion-item>
+      <ion-label position="floating">Référence (Barcode)</ion-label>
+      <ion-input style="background-color: rgb(187, 90, 52);color: #000;margin-top: 7px;height:42px;font-weight: bold;" placeholder="REF PROD :" type="tel"  [(ngModel)]="item_id"></ion-input>
+    </ion-item>
+
+    <ion-button
+    expand="full"
+    (click)="verfivente()"
+    [disabled]="isProcessing">
+    Vérifier le barcode
+  </ion-button>
+  
+    <div *ngIf="!dataFound" class="center-message">
+      <ion-icon name="warning-outline" size="large"></ion-icon>
+      <p>Aucune donnée trouvée.</p>
+      <p>Veuillez réessayer.</p>
+    </div>
+    
+
+     <!-- Liste pour afficher les barcodes scannés, affichée seulement s'il y en a -->
+     <ion-list>
+      <ion-item-sliding *ngFor="let customer of customerss">
+     
+      
+
+     
+        <ion-item-divider   style="background-color: #03224c;color: #fcb800;">
+          <b *ngIf="customer.identification=='SC'">BIJOUX SC</b> <b *ngIf="customer.identification=='PK'"> BIJOUX PK</b>  |  {{customer.name}} - ({{customer.type_or}})
+        </ion-item-divider>
+      
+
+      
+        <ion-item style="background-color: #fcb800" >
+          <ion-label>
+            <h2 style="font-weight: bold;color: #000;">CAT : {{customer.category}}</h2>
+            <h2 style="font-weight: bold;color: #000;">REF : {{customer.item_id}}</h2>
+            <p style="font-weight:bold;color: #000;">Poids : {{customer.poids}} ( g )</p>
+            <p style="font-weight:bold;color: #000;">Qte : {{customer.quantity}} ( p )</p>
+            <p style="font-weight:bold;color: #000;">Type : {{customer.systeme_vente}} </p>
+            <p style="font-weight:bold;color: #000;" *ngIf="customer.deleted == 0" >Etat :  <b style="color: green;">  Valide</b> </p>
+            <p style="font-weight:bold;color: #000;" *ngIf="customer.deleted == 1" >Etat :  <b style="color: red;"> Supprimé</b> </p>
+            <p style="font-weight:bold;color: #000;" *ngIf="customer.is_valide == 0" >Etat Stock:  <b style="color: red;">  Non Accepté</b> </p>
+            <p style="font-weight:bold;color: #000;" *ngIf="customer.is_valide == 1" >Etat Stock :  <b style="color: green;"> Accepté</b> </p>
+            <p style="font-weight:bold;color: #000;">Stock : {{customer.location_name}} </p>
+            <p style="font-weight:bold;color: #000;display: none;">location : {{customer.location_id}} </p>
+            <p style="font-weight:bold;color: #000;" *ngIf="customer.poids > 0" >Statut :  <b style="color: green;">  Disponible</b> </p>
+            <p style="font-weight:bold;color: #000;" *ngIf="customer.poids == 0" >Statut : <b style="color: red;"> Non Dispo</b> </p>
+            <p style="display: none;">location user :{{item_location}}</p>
+            <p style="display: none;">location bijoux :{{customer.location_id}}</p>
+      
+          </ion-label>
+         
+          <img
+            src="../../assets/bijoux.png"
+            style="width: 100px; height: 100px; margin-left: 20px;"
+            alt="Image par défaut"
+          />
+        </ion-item>
+        
+    
+        <!-- Affichez les boutons "Vendre ce bijoux" et "Transfert" seulement si l'identification correspond -->
+<div class="button-grid" *ngIf="customer.identification == identification && customer.is_valide==1 ">
+<!-- Bouton Vendre ce bijoux -->
+<ion-button *ngIf="customer.poids > 0" color="success" (click)="erreurboutique(customer)">
+  Vendre ce bijoux
+</ion-button>
+
+<!-- Bouton Transfert -->
+<ion-button style="display: none;" color="danger" (click)="fonctionTransfert(customer)" [disabled]="item_location != customer.location_id">
+  Transfert
+</ion-button>
+</div>
+<div class="button-grid" *ngIf="customer.identification != identification && customer.is_valide==1 && customer.location_id==item_location ">
+<!-- Bouton Vendre ce bijoux -->
+<ion-button *ngIf="customer.poids > 0" color="danger" (click)="erreurboutique(customer)">
+  Vendre ce bijoux stock groupé
+</ion-button>
+
+
+</div>
+
+
+<!-- Ajoutez un bouton "Disponible pour transfert" si l'identification ne correspond pas -->
+<!-- Affichez le texte centré en fonction des conditions spécifiques -->
+<p
+  *ngIf="customer.poids > 0 && !sameIdent(customer) && customer.is_valide === 1"
+  style="text-align:center;color:red;font-weight:bold;"
+>
+  Veuillez demander à la boutique
+  <ng-container *ngIf="customer.identification === 'SC'">
+    SACRE COEUR de vous transférer les articles sur le compte de <br><br>
+    <b style="font-size:24pt;color:#000;">{{ full_name }}</b>
+  </ng-container>
+  <ng-container *ngIf="customer.identification === 'PK'">
+    PIKINE de vous transférer les articles sur le compte de <br><br>
+    <b style="font-size:24pt;color:#000;">{{ full_name }}</b>
+  </ng-container>
+</p>
+
+
+
+
+
+
+
+        
+          <!-- Bouton Bijoux Non dipo -->
+          <ion-button *ngIf="customer.poids == 0"  color="danger"  expand="full" (click)="verifbarcode(customer)">
+            Vente ce bijoux
+          </ion-button>
+        
+         
+    
+        
+        
+     
+      
+        
+  
+      
+      </ion-item-sliding>
+    
+      <ion-item-sliding *ngFor="let customer of customers" style="display: none;">
+        
+      
+
+        <ion-item style="display: none;">
+         <ion-label>Poids trouve</ion-label>
+          <ion-input type="number" [(ngModel)]="poids">{{customer.poids}}</ion-input>
+        </ion-item>
+       
+        <ion-item style="display: none;"> 
+          <ion-label>quantity</ion-label>
+          <ion-input type="text" [(ngModel)]="quantity">{{customer.quantity}}</ion-input>
+        </ion-item>
+        <ion-item style="display: none;"> 
+          <ion-label>prix vente g</ion-label>
+          <ion-input type="text" [(ngModel)]="cccc">{{customer.prix_vente_g}}</ion-input>
+        </ion-item>
+
+        <ion-item style="display: none;"> 
+          <ion-label>Location Id</ion-label>
+          <ion-input type="text" [(ngModel)]="location_id">{{customer.location_id}}</ion-input>
+        </ion-item>
+  
+       
+      </ion-item-sliding>
+    </ion-list>
+  
+    
+    <!-- Message si la liste des barcodes est vide -->
+  
+  </ng-container>
+
+
+</ion-content>

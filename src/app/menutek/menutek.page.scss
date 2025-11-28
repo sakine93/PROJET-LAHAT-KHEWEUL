@@ -1,0 +1,55 @@
+/* Modifier l'apparence des cartes */
+ion-card {
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Modifier le style de l'en-tête des cartes */
+  ion-card-header {
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  /* Modifier le style du titre des cartes */
+  ion-card-title {
+    font-weight: bold;
+    font-size: 18px;
+  }
+  
+  /* Modifier le style du contenu des cartes */
+  ion-card-content {
+    padding: 10px;
+  }
+  
+  /* Modifier le style des éléments de liste */
+  ion-list {
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Modifier le style des éléments d'icône */
+  ion-item ion-icon {
+    margin-right: 10px;
+    color: #007bff; /* Modifier la couleur de l'icône */
+  }
+  
+  /* Modifier le style du bouton de fermeture */
+  .close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #007bff; /* Modifier la couleur du bouton */
+    font-size: 20px;
+  }
+  
+  /* Modifier le style du bouton de fermeture au survol */
+  .close-button:hover {
+    cursor: pointer;
+  }
+  
+  /* Modifier le style du contenu modal */
+  ion-content {
+    padding: 20px;
+  }
+  
